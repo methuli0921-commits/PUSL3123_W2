@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import matplotlib.pyplot as plt
 from models import BaselineCNN
 from dataset import train_loader, val_loader
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -79,3 +80,29 @@ for epoch in range(EPOCHS):
 print("Training completed!")
 print("Final Training Accuracy:", train_accuracies[-1])
 print("Final Validation Accuracy:", val_accuracies[-1])
+import os
+os.makedirs("results", exist_ok=True)
+
+
+plt.figure(figsize=(8, 5))
+plt.plot(train_losses, label="Training Loss")
+plt.plot(val_losses, label="Validation Loss")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.title("Training and Validation Loss")
+plt.legend()
+plt.savefig("results/loss_graph.png")
+plt.show()
+
+
+plt.figure(figsize=(8, 5))
+plt.plot(train_accuracies, label="Training Accuracy")
+plt.plot(val_accuracies, label="Validation Accuracy")
+plt.xlabel("Epoch")
+plt.ylabel("Accuracy (%)")
+plt.title("Training and Validation Accuracy")
+plt.legend()
+plt.savefig("results/accuracy_graph.png")
+plt.show()
+
+print("Graphs saved successfully!")
